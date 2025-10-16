@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🎉 Happy Birthday Seema 🎉</title>
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: url("party.jpg") no-repeat center center/cover;
+  height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+/* === Birthday Text === */
+.birthday-text {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px #ff33ff, 0 0 40px #ff66ff, 0 0 80px #ff99ff;
+  font-size: 2.6rem;
+}
+
+.birthday-text p {
+  margin: 10px 0;
+  opacity: 0;
+  animation: fadeLine 1.5s ease forwards;
+}
+
+.birthday-text .top-line { animation-delay: 1s; }
+.birthday-text .bottom-line { animation-delay: 3s; }
+
+@keyframes fadeLine {
+  0% { opacity: 0; transform: translateY(20px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* === Button === */
+#surpriseBtn {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 70px;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  padding: 14px 32px;
+  background: linear-gradient(90deg, #ff007f, #ff66cc);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 0 20px rgba(255, 102, 204, 0.8);
+  transition: all 0.3s ease;
+  animation: glow 2s infinite alternate;
+}
+#surpriseBtn:hover {
+  transform: translateX(-50%) scale(1.1);
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(255,102,204,0.6); }
+  to { box-shadow: 0 0 35px rgba(255,102,204,1); }
+}
+
+/* === Canvas === */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* === Mobile Adjustments === */
+@media (max-width:600px){
+  .birthday-text {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+<canvas id="confetti"></canvas>
+<div id="floatingEmojis"></div>
+
+<div class="birthday-text" id="birthdayText">
+  <p class="top-line">A Special Day for My Love 💞</p>
+  <p class="bottom-line">🎉 Happy Birthday to My SSSSSS 🎉</p>
+</div>
+
+<button id="surpriseBtn" onclick="goNext()">💌 Tap Here</button>
+
+<script>
+/* === Fireworks === */
+const fw = document.getElementById("fireworks");
+const fctx = fw.getContext("2d");
+fw.width = innerWidth;
+fw.height = innerHeight;
+let fireworks = [];
+
+class Firework {
+  constructor() {
+    this.x = Math.random() * fw.width;
+    this.y = fw.height;
+    this.targetY = Math.random() * fw.height / 2;
+    this.color = `hsl(${Math.random()*360},100%,60%)`;
+    this.particles = [];
+    this.exploded = false;
+  }
+  update() {
+    if (!this.exploded) {
+      this.y -= 7;
+      if (this.y <= this.targetY) {
+        this.exploded = true;
+        for (let i = 0; i < 60; i++) {
+          this.particles.push({
+            x: this.x, y: this.y,
+            vx: (Math.random()-0.5)*8,
+            vy: (Math.random()-0.5)*8,
+            alpha: 1, color: this.color
+          });
+        }
+      }
+    } else {
+      this.particles.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=0.05; p.alpha-=0.02; });
+      this.particles = this.particles.filter(p=>p.alpha>0);
+    }
+  }
+  draw() {
+    if (!this.exploded) {
+      fctx.beginPath();
+      fctx.arc(this.x,this.y,3,0,Math.PI*2);
+      fctx.fillStyle=this.color;
+      fctx.fill();
+    } else {
+      this.particles.forEach(p=>{
+        fctx.globalAlpha=p.alpha;
+        fctx.fillStyle=p.color;
+        fctx.beginPath();
+        fctx.arc(p.x,p.y,2,0,Math.PI*2);
+        fctx.fill();
+        fctx.globalAlpha=1;
+      });
+    }
+  }
+}
+function loopFireworks() {
+  fctx.clearRect(0,0,fw.width,fw.height);
+  fireworks.forEach(f=>{f.update(); f.draw();});
+  fireworks = fireworks.filter(f=>!f.exploded || f.particles.length>0);
+  requestAnimationFrame(loopFireworks);
+}
+setInterval(()=>fireworks.push(new Firework()),500);
+loopFireworks();
+
+/* === Confetti === */
+const cf = document.getElementById("confetti");
+const cctx = cf.getContext("2d");
+cf.width = innerWidth;
+cf.height = innerHeight;
+
+let confetti = Array.from({length:100}).map(() => ({
+  x: Math.random()*cf.width,
+  y: Math.random()*cf.height,
+  r: Math.random()*8+5,
+  color: `hsl(${Math.random()*360},70%,60%)`,
+  tilt: Math.random()*10-10
+}));
+
+function drawConfetti(){
+  cctx.clearRect(0,0,cf.width,cf.height);
+  confetti.forEach(p=>{
+    cctx.beginPath();
+    cctx.moveTo(p.x+p.tilt+p.r/2,p.y);
+    cctx.lineTo(p.x+p.tilt,p.y+p.r);
+    cctx.lineTo(p.x+p.tilt+p.r/2,p.y+p.r);
+    cctx.fillStyle=p.color;
+    cctx.fill();
+  });
+  confetti.forEach(p=>{
+    p.y+=2; p.x+=Math.sin(0.01)*2;
+    if(p.y>cf.height){p.y=-10; p.x=Math.random()*cf.width;}
+  });
+}
+setInterval(drawConfetti,20);
+
+/* === Floating Emojis === */
+const emojiList = ['🎈','🎉','💖','🎊','🌟'];
+const container = document.getElementById('floatingEmojis');
+function createEmoji() {
+  const e=document.createElement('div');
+  e.textContent=emojiList[Math.floor(Math.random()*emojiList.length)];
+  e.style.position='absolute';
+  e.style.left=Math.random()*100+'vw';
+  e.style.fontSize=20+Math.random()*30+'px';
+  e.style.animation=`floatUp ${5+Math.random()*5}s linear forwards`;
+  e.style.zIndex='1000';
+  container.appendChild(e);
+  setTimeout(()=>e.remove(),10000);
+}
+setInterval(createEmoji,300);
+
+const style=document.createElement('style');
+style.innerHTML=`@keyframes floatUp{0%{bottom:-10vh;opacity:1;}100%{bottom:110vh;opacity:0;}}`;
+document.head.appendChild(style);
+
+/* === Show button after animation === */
+setTimeout(()=>{
+  document.getElementById("surpriseBtn").style.display="block";
+},6000);
+
+function goNext(){window.location.href="letter.html";}
+
+/* === Responsive canvas on resize === */
+window.addEventListener('resize', ()=>{
+  fw.width = cf.width = window.innerWidth;
+  fw.height = cf.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>

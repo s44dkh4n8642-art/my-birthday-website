@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* =================== Global Styles =================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+}
+
+/* =================== Buttons =================== */
+.btn {
+  background: #ff4f6e;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.btn:hover { background: #e63a59; }
+
+.btn.big {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  background: #fff;
+  color: #ff4f6e;
+  font-weight: 600;
+  border-radius: 50px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn.big:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+.btn.small {
+  padding: 12px 30px;
+  font-size: 1rem;
+  background: linear-gradient(45deg, #ff69b4, #ff4500, #ffea00);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 2;
+}
+.btn.small:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+.btn.small:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =================== Countdown Page =================== */
+.countdown-body {
+  background: url('bd.jpg') no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+  position: relative;
+}
+
+.countdown-container {
+  text-align: center;
+  z-index: 2;
+  animation: fadeIn 1.5s ease-in-out;
+  background: rgba(0,0,0,0.35);
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(0,0,0,0.6);
+}
+
+.subtitle {
+  font-size: 1rem;
+  margin: 8px 0 20px;
+  opacity: 0.95;
+  font-style: italic;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  margin: 30px auto;
+  width: fit-content;
+  animation: glowPulse 2s infinite;
+}
+
+.time-box {
+  text-align: center;
+  min-width: 70px;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.time-box span {
+  font-size: 2.5rem;
+  display: block;
+  color: #fff;
+  text-shadow: 0 0 12px #ffdde1;
+}
+.time-box label {
+  font-size: 0.8rem;
+  color: #ffe3e8;
+}
+
+.bottom-text {
+  margin-top: 25px;
+  font-size: 0.95rem;
+  color: #fff;
+  font-weight: 500;
+  opacity: 0.9;
+  text-shadow: 0 0 5px rgba(0,0,0,0.4);
+}
+
+/* =================== Floating Hearts & Sparkles =================== */
+.floating-hearts::before,
+.floating-hearts::after {
+  content: '💖 💕 💗 💓 💞 💘';
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  animation: floatHearts 12s linear infinite;
+  font-size: 1.5rem;
+  opacity: 0.7;
+}
+.floating-hearts::after { animation-delay: 6s; }
+
+.floating-sprinkles::before,
+.floating-sprinkles::after {
+  content: '✨ 🌟 🎉';
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  animation: floatSprinkles 8s linear infinite;
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+.floating-sprinkles::after { animation-delay: 4s; }
+
+/* =================== Party Page =================== */
+.party-body {
+  background: url('party.jpg') no-repeat center center/cover;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.birthday-text h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  text-align: center;
+  color: #ff69b4;
+  text-shadow: 0 0 10px #fff0f0, 0 0 20px #ff4f6e, 0 0 30px #ffdde1, 0 0 40px #ff4f6e, 0 0 50px #fff;
+  animation: glowText 2s infinite alternate;
+}
+
+/* Floating Balloons / Emojis */
+#floatingBalloons,
+#floatingEmojis {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.balloon,
+.floating-emoji {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp linear forwards;
+}
+
+/* Canvas Layers (Confetti / Fireworks / Sprinkles) */
+#confetti, #fireworks, #sprinkles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =================== Animations =================== */
+@keyframes floatHearts {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes floatSprinkles {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(255,255,255,0.4); }
+  50% { box-shadow: 0 0 35px rgba(255,255,255,0.8); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4f6e, 0 0 30px #ffdde1; }
+  to   { text-shadow: 0 0 20px #fff, 0 0 30px #ff4f6e, 0 0 40px #ffdde1; }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
